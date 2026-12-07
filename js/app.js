@@ -1,8 +1,13 @@
 /** Navigatie, bestanden, canvas-animaties en initialisatie */
 
 function normalizeBestand(item) {
-    if (typeof item === 'string') return { naam: item, url: null };
-    return { naam: item.naam, url: item.url || null };
+    if (typeof item === 'string') return { naam: item, url: null, type: 'file', popupId: null };
+    return {
+        naam: item.naam,
+        url: item.url || null,
+        type: item.type || (item.url ? 'file' : 'file'),
+        popupId: item.popupId || null
+    };
 }
 
 function generateSpecificFiles(containerId, fileItems, colorClass, textClass, iconColor) {
@@ -10,7 +15,9 @@ function generateSpecificFiles(containerId, fileItems, colorClass, textClass, ic
     if (!container) return;
     let html = '';
     fileItems.forEach((raw) => {
-        const { naam, url } = normalizeBestand(raw);
+        const { naam, url, type, popupId } = normalizeBestand(raw);
+        const isPopup = type === 'popup' && popupId;
+        const badge = isPopup ? 'INFO' : (url ? 'OPEN' : 'BINNENKORT');
         const rowInner = `
             <div class="flex items-center gap-3">
                 <div class="p-1.5 bg-white/5 rounded-lg border border-white/10">
@@ -18,15 +25,74 @@ function generateSpecificFiles(containerId, fileItems, colorClass, textClass, ic
                 </div>
                 <span class="text-sm font-semibold text-gray-200">${naam}</span>
             </div>
-            <span class="font-mono-tech text-[9px] ${textClass} ${colorClass} px-2 py-1 rounded border border-current opacity-70">${url ? 'OPEN' : 'BINNENKORT'}</span>`;
+            <span class="font-mono-tech text-[9px] ${textClass} ${colorClass} px-2 py-1 rounded border border-current opacity-70">${badge}</span>`;
 
-        if (url) {
+        if (isPopup) {
+            html += `<button type="button" class="file-row file-row-btn flex items-center justify-between p-3.5 rounded-xl bg-black/40 border border-white/5 hover:border-white/20 transition-colors w-full text-left" data-popup="${popupId}">${rowInner}</button>`;
+        } else if (url) {
             html += `<a href="${url}" target="_blank" rel="noopener noreferrer" class="file-row flex items-center justify-between p-3.5 rounded-xl bg-black/40 border border-white/5 hover:border-white/20 transition-colors">${rowInner}</a>`;
         } else {
             html += `<div class="file-row flex items-center justify-between p-3.5 rounded-xl bg-black/40 border border-white/5 cursor-default" title="Bestand wordt nog gekoppeld">${rowInner}</div>`;
         }
     });
     container.innerHTML = html;
+}
+
+function ensurePortalPopup() {
+    if (document.getElementById('portal-popup')) return;
+    const el = document.createElement('div');
+    el.id = 'portal-popup';
+    el.className = 'portal-popup hidden';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.innerHTML = `
+        <div class="portal-popup-backdrop" data-popup-close="1"></div>
+        <div class="portal-popup-panel pro-panel purple-glow" role="document">
+            <div class="portal-popup-head">
+                <div>
+                    <span class="portal-popup-badge font-mono-tech" id="portal-popup-badge">INFO</span>
+                    <h2 class="portal-popup-title" id="portal-popup-title">Info</h2>
+                </div>
+                <button type="button" class="portal-popup-close" data-popup-close="1" aria-label="Sluiten">×</button>
+            </div>
+            <div class="portal-popup-body" id="portal-popup-body"></div>
+        </div>`;
+    document.body.appendChild(el);
+
+    el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-popup-close]')) sluitPortalPopup();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') sluitPortalPopup();
+    });
+}
+
+function openPortalPopup(popupId) {
+    ensurePortalPopup();
+    const data = PORTAL_DATA.popups && PORTAL_DATA.popups[popupId];
+    if (!data) return;
+    document.getElementById('portal-popup-badge').textContent = data.badge || 'INFO';
+    document.getElementById('portal-popup-title').textContent = data.titel || 'Info';
+    document.getElementById('portal-popup-body').innerHTML = data.html || '';
+    const root = document.getElementById('portal-popup');
+    root.classList.remove('hidden');
+    requestAnimationFrame(() => root.classList.add('is-open'));
+    document.body.classList.add('portal-popup-open');
+}
+
+function sluitPortalPopup() {
+    const root = document.getElementById('portal-popup');
+    if (!root || root.classList.contains('hidden')) return;
+    root.classList.remove('is-open');
+    document.body.classList.remove('portal-popup-open');
+    setTimeout(() => root.classList.add('hidden'), 180);
+}
+
+function bindPortalPopups() {
+    ensurePortalPopup();
+    document.querySelectorAll('[data-popup]').forEach((btn) => {
+        btn.addEventListener('click', () => openPortalPopup(btn.dataset.popup));
+    });
 }
 
 function initBestanden() {
@@ -47,6 +113,7 @@ function initBestanden() {
         const [bg, txt, icon] = cfg[id];
         generateSpecificFiles(id, items, bg, txt, icon);
     });
+    bindPortalPopups();
 }
 
 function switchTab(groep, targetId, btnElement) {

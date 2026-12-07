@@ -192,12 +192,74 @@ const PORTAL_DATA = {
             "Rubric Beoordeling",
             "Tutorials"
         ],
-        "files-4m-3": ["Programmaboekje", "Docentenhandleiding", "Eisen Meesterproef", "Presentatie Richtlijnen"],
+        "files-4m-3": [
+            { naam: "Programmaboekje", type: "popup", popupId: "mp-programmaboekje" },
+            "Beoordelingsmodel",
+            { naam: "Tips en tutorials", type: "popup", popupId: "mp-tips-tutorials" }
+        ],
         "files-4m-4": ["Portfolio Format", "Reflectievragen"],
         "files-4m-5": [
             { naam: "Instructieboekje maatwerk", url: "docs/4m-maatwerk/Instructieboekje-maatwerk.docx" },
             { naam: "Plattegrond 1st verdieping", url: "docs/4m-maatwerk/Plattegrond-1st-verdieping.jpg" }
         ]
+    },
+
+    popups: {
+        "mp-programmaboekje": {
+            titel: "Programmaboekje Meesterproef",
+            badge: "INFO",
+            html: `
+                <p class="portal-popup-lead">Voor de Meesterproef volg je het <strong>programmaboekje van het Plan van Aanpak (PvA)</strong>.</p>
+                <p class="portal-popup-text">Daarin staan de afspraken en stappen die je nodig hebt. Ondertussen ben je bezig met het maken van <strong>je eigen boekje</strong> voor jouw eigen opdracht — dat hoort bij je meesterproef.</p>
+                <a class="portal-popup-cta" href="docs/4m-pva/Programmaboekje-PvA.docx" target="_blank" rel="noopener noreferrer">Open programmaboekje PvA →</a>
+            `
+        },
+        "mp-tips-tutorials": {
+            titel: "Tips en tutorials",
+            badge: "HULP",
+            html: `
+                <p class="portal-popup-lead">Handige tools en voorbeelden voor jouw meesterproef. Kies wat past bij jouw opdracht.</p>
+                <div class="tip-grid">
+                    <section class="tip-card">
+                        <div class="tip-card-label">01</div>
+                        <h3>3D-ontwerpen &amp; behuizingen</h3>
+                        <ul>
+                            <li><a href="https://www.tinkercad.com/learn" target="_blank" rel="noopener noreferrer">Tinkercad Learn</a> — stap-voor-stap 3D-lessen (onderdelen, uitsparingen, printklaar).</li>
+                            <li><a href="https://www.sketchup.com/nl/plans-and-pricing/sketchup-for-schools" target="_blank" rel="noopener noreferrer">SketchUp for Schools</a> — constructies/maquettes; tutorials rechts in het menu.</li>
+                            <li><a href="https://www.makercase.com/" target="_blank" rel="noopener noreferrer">MakerCase</a> — lasergesneden behuizing op maat (bijv. micro:bit).</li>
+                        </ul>
+                    </section>
+                    <section class="tip-card">
+                        <div class="tip-card-label">02</div>
+                        <h3>micro:bit &amp; elektronica</h3>
+                        <ul>
+                            <li><a href="https://microbit.org/nl/projects/make-it-code-it/" target="_blank" rel="noopener noreferrer">Maak het: codeer het</a> — NL-projecten met stappen, schema’s en MakeCode.</li>
+                            <li><a href="https://makecode.microbit.org/" target="_blank" rel="noopener noreferrer">MakeCode micro:bit</a> — blokkenprogrammeren, snel een werkend prototype.</li>
+                            <li><a href="https://wokwi.com/" target="_blank" rel="noopener noreferrer">Wokwi</a> — test je circuit/code in de browser zonder kit.</li>
+                        </ul>
+                    </section>
+                    <section class="tip-card">
+                        <div class="tip-card-label">03</div>
+                        <h3>DIY, hout &amp; decoratie</h3>
+                        <ul>
+                            <li><a href="https://www.instructables.com/" target="_blank" rel="noopener noreferrer">Instructables</a> — fotostappen voor DIY, hout, mechanismen en prototypes.</li>
+                            <li><a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a> — moodboards, houtconstructies en afwerking.</li>
+                            <li><a href="https://projecthub.arduino.cc/" target="_blank" rel="noopener noreferrer">Arduino Project Hub</a> — simpele sensor-/actuatorideeën met schema’s.</li>
+                        </ul>
+                    </section>
+                    <section class="tip-card">
+                        <div class="tip-card-label">04</div>
+                        <h3>Maquette, printen &amp; documenteren</h3>
+                        <ul>
+                            <li><a href="https://www.youtube.com/results?search_query=Het+Klokhuis+maquette+maken" target="_blank" rel="noopener noreferrer">Het Klokhuis – Maquette maken</a> — video + stappenplan.</li>
+                            <li><a href="https://www.templatemaker.nl/" target="_blank" rel="noopener noreferrer">Templatemaker.nl</a> — vouwplaten downloaden en uit karton knippen.</li>
+                            <li><a href="https://support.ultimaker.com/s/topic/0TO5b000000Q4kwGAC/ultimaker-cura" target="_blank" rel="noopener noreferrer">Cura starttips</a> — slicing, steunen en printfouten herkennen.</li>
+                            <li><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a> — moodboard, planning en presentatiepagina’s netjes maken.</li>
+                        </ul>
+                    </section>
+                </div>
+            `
+        }
     }
 };
 
