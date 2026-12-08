@@ -194,7 +194,7 @@ const PORTAL_DATA = {
         ],
         "files-4m-3": [
             { naam: "Programmaboekje", type: "popup", popupId: "mp-programmaboekje" },
-            "Beoordelingsmodel",
+            { naam: "Beoordelingsmodel", url: "docs/4m-meesterproef/Beoordelingsformulier-Meesterproef.docx" },
             { naam: "Tips en tutorials", type: "popup", popupId: "mp-tips-tutorials" }
         ],
         "files-4m-4": ["Portfolio Format", "Reflectievragen"],
