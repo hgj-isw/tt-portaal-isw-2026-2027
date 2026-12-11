@@ -176,8 +176,8 @@ const PORTAL_DATA = {
         "files-3m-2": [
             { naam: "Programmaboekje A-Opdracht", url: "docs/3m-project-1/Programmaboekje-A-Starterswoning.docx" },
             { naam: "Programmaboekje B-Opdracht", url: "docs/3m-project-1/Programmaboekje-B-Zorgpod.docx" },
-            "Beoordelingsformulier A",
-            "Beoordelingsformulier B",
+            { naam: "Beoordelingsformulier A", url: "docs/3m-project-1/Beoordelingsformulier-A-Starterswoning.docx" },
+            { naam: "Beoordelingsformulier B", url: "docs/3m-project-1/Beoordelingsformulier-B-Zorgpod.docx" },
             "Tutorials & Bronnen"
         ],
         "files-3m-3": ["Opdrachtomschrijving", "Beoordelingsformulier", "Tutorials"],
